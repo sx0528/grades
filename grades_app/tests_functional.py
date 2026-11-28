@@ -25,7 +25,7 @@ with open("user_data/users_config.json", "w", encoding="utf-8") as f:
 
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
-MAIN = os.path.join(APP_DIR, "main.py")
+MAIN = os.path.join(APP_DIR, "portal.py")
 PASS = []
 
 

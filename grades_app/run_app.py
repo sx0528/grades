@@ -1,6 +1,6 @@
 """PyInstaller 打包入口：在进程内启动 Streamlit 并自动打开浏览器。
 
-开发时仍用 `streamlit run main.py`；本脚本仅供打包使用。
+开发时仍用 `streamlit run portal.py`；本脚本仅供打包使用。
 """
 import os
 import sys
@@ -20,13 +20,13 @@ def open_browser():
 
 def main():
     if getattr(sys, "frozen", False):
-        # 打包后：main.py 解包在 _MEIPASS；数据目录定位到 exe 旁边
+        # 打包后：portal.py 解包在 _MEIPASS；数据目录定位到 exe 旁边
         base_dir = sys._MEIPASS
         os.chdir(os.path.dirname(sys.executable))
     else:
         base_dir = os.path.dirname(os.path.abspath(__file__))
         os.chdir(base_dir)
-    app_path = os.path.join(base_dir, "main.py")
+    app_path = os.path.join(base_dir, "portal.py")
 
     os.environ["STREAMLIT_BROWSER_GATHER_USAGE_STATS"] = "false"
     os.environ["STREAMLIT_SERVER_PORT"] = str(APP_PORT)

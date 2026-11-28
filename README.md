@@ -75,7 +75,7 @@ cd grades
 pip install -r grades_app/requirements.txt
 
 # 3. 启动应用
-streamlit run grades_app/main.py
+streamlit run grades_app/portal.py
 ```
 
 ## 数据说明

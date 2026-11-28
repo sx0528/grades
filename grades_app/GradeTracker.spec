@@ -1,7 +1,7 @@
 # -*- mode: python ; coding: utf-8 -*-
 from PyInstaller.utils.hooks import collect_all
 
-datas = [('main.py', '.'), ('common.py', '.'), ('teacher.py', '.')]
+datas = [('portal.py', '.'), ('common.py', '.'), ('teacher.py', '.')]
 binaries = []
 hiddenimports = ['streamlit.runtime.scriptrunner.magic_funcs']
 tmp_ret = collect_all('streamlit')
