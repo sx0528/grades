@@ -5,20 +5,27 @@ import os
 import shutil
 import sys
 import tempfile
+from datetime import date
 
 import pandas as pd
+
+# 控制台编码兜底：Windows 控制台默认 GBK，直接输出中文/✓ 会抛 UnicodeEncodeError
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+APP_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # --- 隔离环境：临时 cwd，避免污染真实 user_data ---
 TMP = tempfile.mkdtemp(prefix="gt_test_")
 os.chdir(TMP)
-sys.path.insert(0, r"D:\grades\grades_app")
+sys.path.insert(0, APP_DIR)
 os.makedirs("user_data")
 with open("user_data/users_config.json", "w", encoding="utf-8") as f:
     json.dump({"users": {}}, f)
 
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
-MAIN = r"D:\grades\grades_app\main.py"
+MAIN = os.path.join(APP_DIR, "main.py")
 PASS = []
 
 
@@ -108,7 +115,8 @@ st2.run()
 check(not st2.exception, "选科保存并进入主界面")
 check(any("录入成绩" in s.value for s in st2.subheader), "录入表单渲染")
 
-# 表单录入成绩
+# 表单录入成绩（考试时间固定为一个过去日期，避免测试结果随运行日期变化）
+st2.date_input[0].set_value(date(2026, 9, 1))
 ni = {n.label: n for n in st2.number_input}
 for label, val in [("赋分前总分", 600), ("赋分后总分", 615), ("班级排名", 10),
                    ("年级排名", 200), ("语文", 110), ("数学", 120), ("英语", 115),

@@ -1,0 +1,58 @@
+name: Release
+
+# 打 v* 标签时自动发布一版：附件是源码包，测试通过才算发布成功
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: 打包并发布
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: grades_app/requirements.txt
+
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r grades_app/requirements.txt
+
+      - name: 发布前先跑测试
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python grades_app/tests_functional.py
+
+      - name: 打源码包
+        run: |
+          mkdir -p release
+          git archive --format=zip --prefix="grades-${GITHUB_REF_NAME}/" \
+            -o "release/grades-${GITHUB_REF_NAME}-source.zip" HEAD
+          ls -lh release
+
+      - name: 创建 Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ github.ref_name }}
+          generate_release_notes: true
+          files: release/*.zip
+          body: |
+            ## 安装包
+
+            Windows 安装包（`GradeTracker-setup-x.x.x.exe` / `GradeTracker-win64.zip`）
+            由维护者在本地用 PyInstaller + Inno Setup 打包后手动附加到本条 Release。
+
+            ## 源码
+
+            `grades-${{ github.ref_name }}-source.zip` 为对应标签的源码快照，
+            解压后按 README「运行方式」安装依赖即可运行，无需打包。

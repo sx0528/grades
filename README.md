@@ -1,5 +1,7 @@
 # 🎯 个人高考成绩追踪系统
 
+[![CI](https://github.com/sx0528/grades/actions/workflows/ci.yml/badge.svg)](https://github.com/sx0528/grades/actions/workflows/ci.yml)
+
 ## ⬇️ 下载（无需懂编程）
 
 前往 [Releases 页面](https://github.com/sx0528/grades/releases/latest) 下载：
@@ -47,9 +49,13 @@
 ## 测试
 
 ```bash
-# 端到端功能测试（学生端 + 教师端，32 项，隔离目录运行）
+# 端到端功能测试（学生端 + 教师端，32 项，在临时目录中隔离运行，不碰本地数据）
 python grades_app/tests_functional.py
 ```
+
+测试不依赖机器路径，也不需要预先准备数据：脚本会自建临时工作目录、注册用户、录入成绩、核对落盘结果，最后自动清理。
+
+CI 配置在 `.github/workflows/ci.yml`：每次推送到 `main` 和每个 PR 都会在 Python 3.11 / 3.12 上跑一遍。打 `v*` 标签时由 `.github/workflows/release.yml` 先跑测试再自动创建 Release（附件为源码包，Windows 安装包仍需本地打包）。
 
 ## 技术栈
 
@@ -88,6 +94,10 @@ streamlit run grades_app/main.py
 ## 说明
 
 本项目为高中时期开发的学习型项目，用于探索 Python 编程与 AI 辅助开发，仅供本地测试使用。欢迎建议与反馈。
+
+## 许可
+
+本项目基于 [MIT License](LICENSE) 开源。
 
 ## 作者
 
